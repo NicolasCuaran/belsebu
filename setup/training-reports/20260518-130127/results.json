@@ -1,0 +1,169 @@
+[
+  {
+    "id": "spotify-play-paulo",
+    "transcript": "reproducí Nena Maldición de Paulo Londra en Spotify",
+    "outcome": "timeout",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "Spotify abierto pero la ventana está completamente en negro; no se ve 'Nena Maldición' ni reproducción ni búsqueda.",
+    "duration_s": 58.23,
+    "event_count": 19,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779127287512,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779127287512_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779127287512
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779127287512,
+        "text": "reproducí Nena Maldición de Paulo Londra en Spotify"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779127287512,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779127287512,
+        "iteration": 1,
+        "speak": "Pongo Nena Maldición de Paulo Londra",
+        "action_count": 3,
+        "will_loop": true
+      },
+      {
+        "stage": "tts",
+        "ts": 1779127287512,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779127294919_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779127287512,
+        "action_type": "spotify_play_top",
+        "ok": true,
+        "result": "played top result for 'Nena Maldición Paulo Londra'",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779127287512,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 2.5s",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779127287512,
+        "action_type": "focus_window",
+        "ok": true,
+        "result": "focused 'Spotify Premium'",
+        "error": null
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779127287512,
+        "next_iteration": 2,
+        "instruction": "verificar que está sonando Nena Maldición de Paulo Londra en Spotify"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779127287512,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779127287512,
+        "iteration": 2,
+        "speak": "Spotify está cargando todavía, espero",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "tts",
+        "ts": 1779127287512,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779127310904_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779127287512,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 3.0s",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779127287512,
+        "action_type": "focus_window",
+        "ok": true,
+        "result": "focused 'Spotify Premium'",
+        "error": null
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779127287512,
+        "next_iteration": 3,
+        "instruction": "verificar que Spotify cargó y está reproduciendo Nena Maldición de Paulo Londra"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779127287512,
+        "iteration": 3
+      },
+      {
+        "stage": "response",
+        "ts": 1779127287512,
+        "iteration": 3,
+        "speak": "Spotify sigue en negro, le doy más tiempo y reintento la reproducción",
+        "action_count": 4,
+        "will_loop": true
+      },
+      {
+        "stage": "tts",
+        "ts": 1779127287512,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779127329620_tts.wav"
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260518-130127\\spotify-play-paulo.png",
+    "iteration": 1
+  },
+  {
+    "id": "brave-youtube",
+    "transcript": "abrí el navegador y andá a youtube",
+    "outcome": "timeout",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "judge failed: returncode=1: ",
+    "duration_s": 52.46,
+    "event_count": 4,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779127345794,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779127345794_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779127345794
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779127345794,
+        "text": "abrí el navegador y andá a youtube"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779127345794,
+        "iteration": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260518-130127\\brave-youtube.png",
+    "iteration": 1
+  }
+]

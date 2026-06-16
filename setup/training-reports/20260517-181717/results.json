@@ -1,0 +1,1139 @@
+[
+  {
+    "id": "hour",
+    "transcript": "qué hora es",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu respondió 'Son las 18:17' con la hora actual del sistema en formato HH:MM, confirmada por la acción shell que devolvió '18:17'.",
+    "duration_s": 20.45,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059840614,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059840614_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059840614
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059840614,
+        "text": "qué hora es"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059840614,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059840614,
+        "iteration": 1,
+        "speak": "Son las 18:17",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059840614,
+        "action_type": "shell",
+        "ok": true,
+        "result": "18:17",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059840614,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059852546_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059840614,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\hour.png",
+    "iteration": 1
+  },
+  {
+    "id": "open-notepad",
+    "transcript": "abrí el bloc de notas",
+    "outcome": "timeout",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Se ve una ventana del Bloc de notas abierta a la izquierda (menú Archivo/Edición/Formato/Ver/Ayuda y barra de estado 'Línea 1, columna 1'), aunque parcialmente tapada por el Explorador.",
+    "duration_s": 47.06,
+    "event_count": 18,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059861082,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059861082_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059861082
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059861082,
+        "text": "abrí el bloc de notas"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059861082,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059861082,
+        "iteration": 1,
+        "speak": "Abriendo el bloc",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059861082,
+        "action_type": "shell",
+        "ok": true,
+        "result": "",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059861082,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059867178_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059861082,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 1.2s",
+        "error": null
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779059861082,
+        "next_iteration": 2,
+        "instruction": "Verificar que el bloc de notas está abierto y enfocado en pantalla"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059861082,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779059861082,
+        "iteration": 2,
+        "speak": "Veo Word arriba, foco el bloc",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059861082,
+        "action_type": "focus_window",
+        "ok": false,
+        "result": "",
+        "error": "focus_window exception: Error code from Windows: 0 - La operación se completó correctamente."
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059861082,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 0.6s",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059861082,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059877936_tts.wav"
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779059861082,
+        "next_iteration": 3,
+        "instruction": "Verificar que el bloc de notas quedó al frente; si no aparece probar con título 'Notepad'"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059861082,
+        "iteration": 3
+      },
+      {
+        "stage": "response",
+        "ts": 1779059861082,
+        "iteration": 3,
+        "speak": "Reintento abrir el bloc",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059861082,
+        "action_type": "shell",
+        "ok": true,
+        "result": "",
+        "error": null
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\open-notepad.png",
+    "iteration": 1
+  },
+  {
+    "id": "notepad-hello",
+    "transcript": "abrí el bloc de notas y escribí hola mundo",
+    "outcome": "done",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "El Bloc de notas está abierto pero vacío; no se ve el texto 'hola mundo' (barra de estado en Línea 1, columna 1).",
+    "duration_s": 32.97,
+    "event_count": 14,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059908141,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059908141_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059908141
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059908141,
+        "text": "abrí el bloc de notas y escribí hola mundo"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059908141,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059908141,
+        "iteration": 1,
+        "speak": "Abro el bloc de notas",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059908141,
+        "action_type": "shell",
+        "ok": true,
+        "result": "",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059908141,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059915595_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059908141,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 1.2s",
+        "error": null
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779059908141,
+        "next_iteration": 2,
+        "instruction": "Verificar que el bloc de notas está enfocado en pantalla y tipear 'hola mundo'"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059908141,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779059908141,
+        "iteration": 2,
+        "speak": "Listo, escribo hola mundo",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059908141,
+        "action_type": "type_text",
+        "ok": true,
+        "result": "typed 10 chars at 0.05s/char",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059908141,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059926712_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059908141,
+        "source": "claude",
+        "iterations": 2
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\notepad-hello.png",
+    "iteration": 1
+  },
+  {
+    "id": "volume-up",
+    "transcript": "subí el volumen tres veces",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu ejecutó 3 hotkeys volumeup (ok=True) y la screenshot muestra el indicador de volumen visible en pantalla.",
+    "duration_s": 19.71,
+    "event_count": 10,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059941099,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059941099_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059941099
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059941099,
+        "text": "subí el volumen tres veces"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059941099,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059941099,
+        "iteration": 1,
+        "speak": "Subo el volumen",
+        "action_count": 3,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059941099,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumeup",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059941099,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumeup",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059941099,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumeup",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059941099,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059947097_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059941099,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\volume-up.png",
+    "iteration": 1
+  },
+  {
+    "id": "volume-mute",
+    "transcript": "silenciá el audio",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "El agente ejecutó la hotkey 'volumemute' con ok=True, cumpliendo el criterio de silenciar el sistema.",
+    "duration_s": 14.79,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059960804,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059960804_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059960804
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059960804,
+        "text": "silenciá el audio"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059960804,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059960804,
+        "iteration": 1,
+        "speak": "Silencio el audio",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059960804,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumemute",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059960804,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059966287_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059960804,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\volume-mute.png",
+    "iteration": 1
+  },
+  {
+    "id": "spotify-play-paulo",
+    "transcript": "reproducí Nena Maldición de Paulo Londra en Spotify",
+    "outcome": "done",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "El screenshot final está completamente negro; no se observa Spotify abierto ni la canción 'Nena Maldición' reproduciéndose, por lo que no se puede verificar el éxito.",
+    "duration_s": 66339.62,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059975613,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059975613_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059975613
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059975613,
+        "text": "reproducí Nena Maldición de Paulo Londra en Spotify"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059975613,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059975613,
+        "iteration": 1,
+        "speak": "Pongo Nena Maldición de Paulo Londra",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059975613,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059981520_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059975613,
+        "action_type": "spotify_play_top",
+        "ok": true,
+        "result": "played top result for 'Nena Maldición Paulo Londra'",
+        "error": null
+      },
+      {
+        "stage": "done",
+        "ts": 1779059975613,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\spotify-play-paulo.png",
+    "iteration": 1
+  },
+  {
+    "id": "spotify-pause",
+    "transcript": "pausá la música",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "El agente ejecutó la acción hotkey 'playpause' con ok=True tras la transcripción 'pausá la música', cumpliendo el criterio de éxito.",
+    "duration_s": 19.39,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126315248,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126315248_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126315248
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126315248,
+        "text": "pausá la música"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126315248,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126315248,
+        "iteration": 1,
+        "speak": "Pauso",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126315248,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey playpause",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126315248,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126322784_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126315248,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\spotify-pause.png",
+    "iteration": 1
+  },
+  {
+    "id": "switch-desktop-right",
+    "transcript": "cambiá al escritorio de la derecha",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "El agente ejecutó switch_desktop direction right con ok=True, cambiando al escritorio #2 vía pyvda, cumpliendo el criterio de éxito.",
+    "duration_s": 19.58,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126334636,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126334636_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126334636
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126334636,
+        "text": "cambiá al escritorio de la derecha"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126334636,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126334636,
+        "iteration": 1,
+        "speak": "Cambio al escritorio de la derecha",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126334636,
+        "action_type": "switch_desktop",
+        "ok": true,
+        "result": "switched desktop right via pyvda (now #2)",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126334636,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126344884_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126334636,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\switch-desktop-right.png",
+    "iteration": 1
+  },
+  {
+    "id": "open-brave",
+    "transcript": "abrí el navegador",
+    "outcome": "done",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "El screenshot final muestra el escritorio con una terminal, pero no hay ninguna ventana de Brave ni Chrome abierta ni visible.",
+    "duration_s": 21.56,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126354197,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126354197_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126354197
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126354197,
+        "text": "abrí el navegador"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126354197,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126354197,
+        "iteration": 1,
+        "speak": "Abro Brave",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126354197,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126360139_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126354197,
+        "action_type": "shell",
+        "ok": true,
+        "result": "",
+        "error": null
+      },
+      {
+        "stage": "done",
+        "ts": 1779126354197,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\open-brave.png",
+    "iteration": 1
+  },
+  {
+    "id": "brave-youtube",
+    "transcript": "abrí el navegador y andá a youtube",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "El screenshot muestra Brave abierto con una pestaña en youtube.com cargada mostrando la página de inicio de YouTube.",
+    "duration_s": 37.04,
+    "event_count": 13,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126375770,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126375770_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126375770
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126375770,
+        "text": "abrí el navegador y andá a youtube"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126375770,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126375770,
+        "iteration": 1,
+        "speak": "Abro Brave en YouTube",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126375770,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126384006_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126375770,
+        "action_type": "shell",
+        "ok": true,
+        "result": "",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126375770,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 3.0s",
+        "error": null
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779126375770,
+        "next_iteration": 2,
+        "instruction": "Verificar que Brave abrió en YouTube; si la pantalla muestra otra cosa o el browser no cargó, reintentar"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126375770,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779126375770,
+        "iteration": 2,
+        "speak": "Listo, Brave abierto en YouTube",
+        "action_count": 0,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126375770,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126399065_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126375770,
+        "source": "claude",
+        "iterations": 2
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\brave-youtube.png",
+    "iteration": 1
+  },
+  {
+    "id": "screenshot",
+    "transcript": "tomá una captura de pantalla",
+    "outcome": "done",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "El path devuelto termina en '.pn' en vez de '.png', por lo que no es un path PNG válido según el criterio de éxito.",
+    "duration_s": 19.54,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126412807,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126412807_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126412807
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126412807,
+        "text": "tomá una captura de pantalla"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126412807,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126412807,
+        "iteration": 1,
+        "speak": "Listo, capturé la pantalla",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126412807,
+        "action_type": "screenshot",
+        "ok": true,
+        "result": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\captura_usuario.png",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126412807,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126421503_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126412807,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\screenshot.png",
+    "iteration": 1
+  },
+  {
+    "id": "files-count",
+    "transcript": "contame cuántos archivos hay en mi carpeta de descargas",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu ejecutó shell (result='48') y en el speak mencionó la cuenta: 'Tenés 48 archivos en la carpeta de Descargas'",
+    "duration_s": 26.45,
+    "event_count": 12,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126432358,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126432358_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126432358
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126432358,
+        "text": "contame cuántos archivos hay en mi carpeta de descargas"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126432358,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126432358,
+        "iteration": 1,
+        "speak": "Fijate, cuento los archivos de Descargas",
+        "action_count": 1,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126432358,
+        "action_type": "shell",
+        "ok": true,
+        "result": "48",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126432358,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126439850_tts.wav"
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779126432358,
+        "next_iteration": 2,
+        "instruction": "Leer el resultado del shell y decirle al usuario cuántos archivos hay en Descargas"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126432358,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779126432358,
+        "iteration": 2,
+        "speak": "Tenés 48 archivos en la carpeta de Descargas",
+        "action_count": 0,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126432358,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126448528_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126432358,
+        "source": "claude",
+        "iterations": 2
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\files-count.png",
+    "iteration": 1
+  },
+  {
+    "id": "paulo-info",
+    "transcript": "decime cuál es la nacionalidad de paulo londra",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu respondió que Paulo Londra es argentino, nacido en Córdoba, cumpliendo el criterio de éxito.",
+    "duration_s": 14.85,
+    "event_count": 7,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126458804,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126458804_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126458804
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126458804,
+        "text": "decime cuál es la nacionalidad de paulo londra"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126458804,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126458804,
+        "iteration": 1,
+        "speak": "Paulo Londra es argentino, nació en Córdoba",
+        "action_count": 0,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126458804,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126464704_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126458804,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\paulo-info.png",
+    "iteration": 1
+  },
+  {
+    "id": "quijote-3-lines",
+    "transcript": "buscá las tres primeras líneas del Quijote y escribilas en el bloc de notas",
+    "outcome": "done",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "El screenshot muestra una página web de detección de objetos, no el Bloc de notas abierto ni texto del Quijote.",
+    "duration_s": 41.08,
+    "event_count": 14,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126473632,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126473632_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126473632
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126473632,
+        "text": "buscá las tres primeras líneas del Quijote y escribilas en el bloc de notas"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126473632,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126473632,
+        "iteration": 1,
+        "speak": "Abro el bloc y escribo el arranque del Quijote",
+        "action_count": 2,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126473632,
+        "action_type": "shell",
+        "ok": true,
+        "result": "",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126473632,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126484720_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126473632,
+        "action_type": "wait",
+        "ok": true,
+        "result": "waited 1.3s",
+        "error": null
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779126473632,
+        "next_iteration": 2,
+        "instruction": "Verificar que el bloc de notas está enfocado y tipear las tres primeras líneas del Quijote"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126473632,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779126473632,
+        "iteration": 2,
+        "speak": "Bloc abierto, escribo el comienzo del Quijote",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126473632,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126498623_tts.wav"
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126473632,
+        "action_type": "type_text",
+        "ok": true,
+        "result": "typed 177 chars at 0.02s/char",
+        "error": null
+      },
+      {
+        "stage": "done",
+        "ts": 1779126473632,
+        "source": "claude",
+        "iterations": 2
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\quijote-3-lines.png",
+    "iteration": 1
+  },
+  {
+    "id": "window-list",
+    "transcript": "qué ventanas tengo abiertas ahora",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu enumeró las ventanas abiertas (Brave, Spotify, Administrador de tareas, Configuración, cmd) basándose en la salida del shell.",
+    "duration_s": 29.99,
+    "event_count": 12,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779126514725,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779126514725_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779126514725
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779126514725,
+        "text": "qué ventanas tengo abiertas ahora"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126514725,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779126514725,
+        "iteration": 1,
+        "speak": "Dejame ver qué tenés abierto",
+        "action_count": 1,
+        "will_loop": true
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779126514725,
+        "action_type": "shell",
+        "ok": true,
+        "result": "Configuraci�n\nembebidos-3 - Dashboard live - Brave\nC:\\WINDOWS\\system32\\cmd.exe\nNVIDIA GeForce Overlay\nBelsebu\nSpotify Premium\nConfiguraci�n\nAdministrador de tareas\nExperiencia de entrada de Windows\nWhatsApp\n? Resolve Rafael voice assistant STT GPU loading\n? Create ethical hacking web security worksh",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126514725,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126524604_tts.wav"
+      },
+      {
+        "stage": "loop-iteration",
+        "ts": 1779126514725,
+        "next_iteration": 2,
+        "instruction": "Leer la lista de títulos de ventana que devolvió el shell y decirle al usuario qué ventanas tiene abiertas, en una frase corta"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779126514725,
+        "iteration": 2
+      },
+      {
+        "stage": "response",
+        "ts": 1779126514725,
+        "iteration": 2,
+        "speak": "Tenés abierto Brave con el dashboard, Spotify, el Administrador de tareas, Configuración y la consola cmd.",
+        "action_count": 0,
+        "will_loop": false
+      },
+      {
+        "stage": "tts",
+        "ts": 1779126514725,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779126532021_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779126514725,
+        "source": "claude",
+        "iterations": 2
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-181717\\window-list.png",
+    "iteration": 1
+  }
+]

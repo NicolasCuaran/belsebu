@@ -1,0 +1,198 @@
+[
+  {
+    "id": "hour",
+    "transcript": "qué hora es",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu respondió 'Son las 18:06', entregando la hora del sistema en formato HH:MM acorde al criterio de éxito.",
+    "duration_s": 17.72,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059161580,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059161580_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059161580
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059161580,
+        "text": "qué hora es"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059161580,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059161580,
+        "iteration": 1,
+        "speak": "Son las 18:06",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059161580,
+        "action_type": "shell",
+        "ok": true,
+        "result": "18:06",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059161580,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059171254_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059161580,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-180601\\hour.png",
+    "iteration": 1
+  },
+  {
+    "id": "volume-up",
+    "transcript": "subí el volumen tres veces",
+    "outcome": "done",
+    "ok": true,
+    "verdict": "PASS",
+    "reason": "Belsebu reconoció el comando y ejecutó tres veces la acción hotkey volumeup exitosamente (ok=True), cumpliendo el criterio de subir el volumen tres veces.",
+    "duration_s": 15.02,
+    "event_count": 10,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059179307,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059179307_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059179307
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059179307,
+        "text": "subí el volumen tres veces"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059179307,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059179307,
+        "iteration": 1,
+        "speak": "Subo el volumen",
+        "action_count": 3,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059179307,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumeup",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059179307,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumeup",
+        "error": null
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059179307,
+        "action_type": "hotkey",
+        "ok": true,
+        "result": "hotkey volumeup",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059179307,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059184890_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059179307,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-180601\\volume-up.png",
+    "iteration": 1
+  },
+  {
+    "id": "screenshot",
+    "transcript": "tomá una captura de pantalla",
+    "outcome": "done",
+    "ok": false,
+    "verdict": "FAIL",
+    "reason": "El path devuelto termina en '.pn' en vez de '.png', no es un path PNG válido según el criterio.",
+    "duration_s": 16.85,
+    "event_count": 8,
+    "events": [
+      {
+        "stage": "received",
+        "ts": 1779059194336,
+        "audio": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\test_1779059194336_silent.wav"
+      },
+      {
+        "stage": "transcribing",
+        "ts": 1779059194336
+      },
+      {
+        "stage": "transcript",
+        "ts": 1779059194336,
+        "text": "tomá una captura de pantalla"
+      },
+      {
+        "stage": "thinking",
+        "ts": 1779059194336,
+        "iteration": 1
+      },
+      {
+        "stage": "response",
+        "ts": 1779059194336,
+        "iteration": 1,
+        "speak": "Listo, tomo la captura",
+        "action_count": 1,
+        "will_loop": false
+      },
+      {
+        "stage": "action-result",
+        "ts": 1779059194336,
+        "action_type": "screenshot",
+        "ok": true,
+        "result": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\captura_usuario.png",
+        "error": null
+      },
+      {
+        "stage": "tts",
+        "ts": 1779059194336,
+        "wav_path": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\tmp\\1779059200517_tts.wav"
+      },
+      {
+        "stage": "done",
+        "ts": 1779059194336,
+        "source": "claude",
+        "iterations": 1
+      }
+    ],
+    "screenshot": "C:\\Users\\Ncuar\\OneDrive\\Desktop\\Personal_Proyects\\Belsebu\\setup\\training-reports\\20260517-180601\\screenshot.png",
+    "iteration": 1
+  }
+]

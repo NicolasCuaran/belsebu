@@ -1,0 +1,92 @@
+coordinator:
+  host: 127.0.0.1
+  port: 8766
+  log_level: info
+capture:
+  # La grabación corre en el coord vía sounddevice (PortAudio). Sin device fijo:
+  # usa siempre el "Default Input Device" actual de Windows. Cambiá el default
+  # desde Sound settings y el próximo recording lo agarra sin reiniciar.
+  audio_sample_rate: 16000
+  audio_channels: 1
+  screen_enabled: true
+  # Cap superior por defensa (segundos). El AHK maneja el stop real al keyup.
+  max_recording_seconds: 60
+stt:
+  model: large-v3-turbo  # tiny|base|small|medium|large-v3|large-v3-turbo (este: mejor precisión, ~1.5s en GPU)
+  language: es
+  device: cuda
+  compute_type_gpu: int8_float16
+  compute_type_cpu: int8
+  vad_filter: true        # Silero VAD skipea silencios → ~30-50% menos latencia con pausas
+  vad_min_silence_ms: 500 # silencios > 500ms se cortan
+  vad_pad_ms: 200         # padding al inicio/fin de cada segmento hablado
+tts:
+  engine: edge          # piper (local) | edge (online, mejor calidad, gratis)
+  piper:
+    voice: es_MX-ald-medium
+    voice_dir: voices
+    speed: 1.0
+  edge:
+    # Voces argentinas (rioplatenses): es-AR-TomasNeural (M) | es-AR-ElenaNeural (F)
+    # Mexicanas: es-MX-JorgeNeural | es-MX-DaliaNeural
+    # Españolas: es-ES-AlvaroNeural | es-ES-ElviraNeural
+    voice: es-AR-TomasNeural
+    rate: "+15%"         # +N% más rápido, -N% más lento (default "+0%")
+    volume: "+0%"
+    pitch: "+0Hz"
+  rate: 1.25
+claude:
+  binary: claude
+  model: ''
+  timeout_seconds: 180        # generoso para razonamiento + tool use (Read/WebFetch dentro de claude -p)
+  max_tokens: 2000
+  oauth_only: true
+
+agent:
+  # Loop agentic: cuántos turnos máximo (safety cap).
+  # Subido de 8 → 20 para tareas largas tipo "corrige hasta que esté bien".
+  max_iterations: 20
+  # Espera entre acciones y la próxima screenshot (segundos). Más alto = la UI
+  # tiene más tiempo para reaccionar antes de que Claude la vuelva a mirar.
+  iter_wait_seconds: 0.6
+  # Tras N turnos, hacer context reset + handoff structurado (Phase A.6).
+  # 0 = deshabilitado.
+  handoff_after_turns: 15
+  # Verifier post-tarea (Phase A.8): corre al final de cada pipeline.
+  # Si false, Belsebu termina sin verificar; si true, lanza subprocess claude
+  # extra que evalúa si se cumplió el objetivo original.
+  verifier_enabled: true
+  verifier_retry_on_partial: false   # si true, una iteración extra cuando verifier dice PARTIAL/FAIL
+  verifier_timeout_seconds: 90
+  # Evaluator intra-loop (Phase A.2): cada N iteraciones, sanity check.
+  # 0 = deshabilitado (no chequea hasta el verifier final).
+  # 4 = cada 4 iters; útil para tareas largas donde Claude puede atascarse.
+  progress_check_every: 0
+
+memory:
+  # Reseteo de progress.md tras N horas de inactividad (entre sesiones).
+  reset_progress_after_hours: 12
+  # Inyectar memoria al system prompt en cada turno
+  inject_long_term: true
+  inject_progress: true
+
+actions:
+  # Tipeo "humano" — segundos por carácter (ves cómo escribe)
+  type_interval: 0.05
+  # Mouse — duración de la animación moveTo (segundos)
+  mouse_duration: 0.4
+shortcuts:
+  enabled: true
+  file: config/shortcuts.yaml
+hud:
+  enabled: true
+  position: top-right
+  margin: 24
+  font_family: Segoe UI
+  font_size: 12
+  background_alpha: 0.85
+  invisible_to_capture: true
+logging:
+  dir: logs
+  rotate_mb: 10
+  keep_files: 5

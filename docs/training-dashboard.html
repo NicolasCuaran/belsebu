@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Belsebu — Training Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root {
+    --bg: #0e1116;
+    --panel: #161b22;
+    --panel-2: #1f2630;
+    --border: #2a3140;
+    --text: #e6edf3;
+    --muted: #8b97a7;
+    --accent: #7ee787;
+    --accent-2: #79c0ff;
+    --warn: #ffa657;
+    --bad: #f85149;
+    --ok: #56d364;
+    --code: #0b0f14;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
+  header { padding: 20px 36px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; font-size: 20px; color: var(--accent); }
+  header .ts { color: var(--muted); font-size: 12px; }
+
+  .layout { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 64px); }
+  aside { border-right: 1px solid var(--border); padding: 18px; overflow-y: auto; }
+  main { padding: 24px 36px; overflow-y: auto; max-height: calc(100vh - 64px); }
+
+  .run-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: border-color .15s; }
+  .run-card:hover { border-color: var(--accent-2); }
+  .run-card.active { border-color: var(--accent); background: var(--panel-2); }
+  .run-card .id { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; color: var(--muted); }
+  .run-card .rate { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .run-card .rate.pass { color: var(--ok); }
+  .run-card .rate.warn { color: var(--warn); }
+  .run-card .rate.bad { color: var(--bad); }
+  .run-card .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .stat .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+  .stat .value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .stat .value.pass { color: var(--ok); }
+  .stat .value.bad { color: var(--bad); }
+  .stat .value.warn { color: var(--warn); }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; cursor: pointer; user-select: none; }
+  th:hover { color: var(--accent-2); }
+  tr.fail { background: rgba(248, 81, 73, 0.07); }
+  tr.pass { background: rgba(86, 211, 100, 0.04); }
+  td .id { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; color: var(--accent-2); }
+  td .verdict { font-weight: 700; }
+  td .verdict.pass { color: var(--ok); }
+  td .verdict.fail { color: var(--bad); }
+  td .transcript { color: var(--text); }
+  td .reason { color: var(--muted); font-size: 12.5px; }
+  td button.details { background: transparent; border: 1px solid var(--border); color: var(--accent-2); padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 11.5px; }
+  td button.details:hover { border-color: var(--accent-2); }
+
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 100; padding: 30px; overflow-y: auto; }
+  .modal.show { display: block; }
+  .modal-inner { max-width: 1100px; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+  .modal-inner h2 { margin-top: 0; }
+  .modal-inner .x { float: right; cursor: pointer; color: var(--muted); font-size: 24px; line-height: 1; }
+  .modal-inner .x:hover { color: var(--text); }
+  .modal-inner img { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; margin: 10px 0; }
+  .modal-inner pre { background: var(--code); border: 1px solid var(--border); border-radius: 6px; padding: 12px; font-size: 12px; overflow-x: auto; max-height: 400px; }
+
+  .filter-bar { display: flex; gap: 8px; align-items: center; margin: 18px 0 6px; flex-wrap: wrap; }
+  .filter-bar input, .filter-bar select { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 7px 11px; border-radius: 6px; font-family: inherit; font-size: 13px; }
+  .filter-bar input:focus, .filter-bar select:focus { outline: none; border-color: var(--accent-2); }
+  .filter-bar .toggles { display: flex; gap: 4px; }
+  .filter-bar .toggle { padding: 6px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12px; color: var(--muted); }
+  .filter-bar .toggle.active { background: var(--accent-2); color: #051628; border-color: var(--accent-2); font-weight: 600; }
+
+  .auto-refresh { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
+  .auto-refresh input { accent-color: var(--accent); }
+
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty code { background: var(--code); padding: 2px 8px; border-radius: 4px; }
+
+  .progress-bar { width: 100%; height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+  .progress-bar .fill { height: 100%; background: linear-gradient(90deg, var(--ok), var(--accent)); transition: width .3s; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>● belsebu training</h1>
+  <div>
+    <label class="auto-refresh"><input type="checkbox" id="autoRefresh" checked> auto-refresh 5s</label>
+    <span class="ts" id="lastUpdated"></span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="runs">
+    <div class="empty">cargando…</div>
+  </aside>
+  <main id="detail">
+    <div class="empty">
+      Seleccioná un run en la lista de la izquierda.<br><br>
+      Para correr training: <code>python setup\train_belsebu.py</code>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <span class="x" onclick="closeModal()">×</span>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  const state = { runs: [], activeRunId: null, filter: '', verdictFilter: 'all' };
+
+  function rateClass(rate) {
+    if (rate >= 80) return 'pass';
+    if (rate >= 60) return 'warn';
+    return 'bad';
+  }
+
+  async function fetchRuns() {
+    try {
+      const r = await fetch('/training/runs');
+      const data = await r.json();
+      state.runs = data.runs || [];
+      renderRuns();
+      if (!state.activeRunId && state.runs.length) {
+        selectRun(state.runs[0].id);
+      } else if (state.activeRunId) {
+        renderDetail(); // refresh detail in case task list changed
+      }
+      document.getElementById('lastUpdated').textContent = 'actualizado ' + new Date().toLocaleTimeString();
+    } catch (e) {
+      console.error('fetch runs failed', e);
+    }
+  }
+
+  function renderRuns() {
+    const el = document.getElementById('runs');
+    if (!state.runs.length) {
+      el.innerHTML = '<div class="empty">Sin runs aún.<br>Corré:<br><code>python setup\\train_belsebu.py</code></div>';
+      return;
+    }
+    el.innerHTML = state.runs.map(r => `
+      <div class="run-card ${r.id === state.activeRunId ? 'active' : ''}" onclick="selectRun('${r.id}')">
+        <div class="id">${r.id}</div>
+        <div class="rate ${rateClass(r.rate_pct)}">${r.rate_pct}%</div>
+        <div class="meta">${r.passed} / ${r.total} tareas</div>
+        <div class="progress-bar"><div class="fill" style="width:${r.rate_pct}%"></div></div>
+      </div>
+    `).join('');
+  }
+
+  function selectRun(id) {
+    state.activeRunId = id;
+    renderRuns();
+    renderDetail();
+  }
+
+  function renderDetail() {
+    const run = state.runs.find(r => r.id === state.activeRunId);
+    if (!run) return;
+    const passed = run.tasks.filter(t => t.ok).length;
+    const failed = run.tasks.length - passed;
+    const avgDur = run.tasks.reduce((s, t) => s + (t.duration_s || 0), 0) / run.tasks.length;
+
+    const filtered = run.tasks.filter(t => {
+      if (state.verdictFilter === 'pass' && !t.ok) return false;
+      if (state.verdictFilter === 'fail' && t.ok) return false;
+      if (state.filter) {
+        const f = state.filter.toLowerCase();
+        return (t.id || '').toLowerCase().includes(f) ||
+               (t.transcript || '').toLowerCase().includes(f) ||
+               (t.reason || '').toLowerCase().includes(f);
+      }
+      return true;
+    });
+
+    document.getElementById('detail').innerHTML = `
+      <h2 style="margin:0 0 4px 0">Run <code style="font-size:14px;color:var(--accent-2)">${run.id}</code></h2>
+      <div style="color:var(--muted);font-size:13px;margin-bottom:18px">${run.total} tareas · ${(avgDur).toFixed(1)}s promedio</div>
+
+      <div class="summary">
+        <div class="stat">
+          <div class="label">Tasa de éxito</div>
+          <div class="value ${rateClass(run.rate_pct)}">${run.rate_pct}%</div>
+        </div>
+        <div class="stat">
+          <div class="label">PASS</div>
+          <div class="value pass">${passed}</div>
+        </div>
+        <div class="stat">
+          <div class="label">FAIL</div>
+          <div class="value bad">${failed}</div>
+        </div>
+        <div class="stat">
+          <div class="label">Duración total</div>
+          <div class="value">${(run.tasks.reduce((s,t)=>s+(t.duration_s||0),0)).toFixed(0)}s</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="filterInput" placeholder="filtrar por id / transcript / razón…" value="${state.filter}" oninput="setFilter(this.value)" />
+        <div class="toggles">
+          <div class="toggle ${state.verdictFilter==='all'?'active':''}" onclick="setVerdict('all')">Todas</div>
+          <div class="toggle ${state.verdictFilter==='pass'?'active':''}" onclick="setVerdict('pass')">PASS</div>
+          <div class="toggle ${state.verdictFilter==='fail'?'active':''}" onclick="setVerdict('fail')">FAIL</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Estado</th>
+            <th>ID</th>
+            <th>Transcript</th>
+            <th>Razón del juez</th>
+            <th>Dur</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.map(t => `
+            <tr class="${t.ok ? 'pass' : 'fail'}">
+              <td><span class="verdict ${t.ok?'pass':'fail'}">${t.ok?'✅ PASS':'❌ FAIL'}</span></td>
+              <td><span class="id">${t.id}</span></td>
+              <td class="transcript">${escapeHtml(t.transcript || '')}</td>
+              <td class="reason">${escapeHtml(t.reason || '')}</td>
+              <td>${(t.duration_s||0).toFixed(1)}s</td>
+              <td><button class="details" onclick="showDetail('${run.id}', '${t.id}')">eventos</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function setFilter(v) { state.filter = v; renderDetail(); }
+  function setVerdict(v) { state.verdictFilter = v; renderDetail(); }
+
+  async function showDetail(runId, taskId) {
+    try {
+      const r = await fetch(`/training/runs/${encodeURIComponent(runId)}`);
+      const data = await r.json();
+      const task = (data.results || []).find(t => t.id === taskId);
+      if (!task) { alert('task not found'); return; }
+      const html = `
+        <h2>${escapeHtml(taskId)} <span style="color:var(--muted);font-size:13px;font-weight:400">— ${escapeHtml(task.transcript || '')}</span></h2>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+          <span class="verdict ${task.ok?'pass':'fail'}" style="font-size:15px">${task.ok?'✅ PASS':'❌ FAIL'}</span>
+          <span style="color:var(--muted)">outcome: ${task.outcome || '?'}</span>
+          <span style="color:var(--muted)">duración: ${(task.duration_s||0).toFixed(1)}s</span>
+          <span style="color:var(--muted)">${task.event_count || 0} eventos</span>
+        </div>
+        <div style="color:var(--text);margin-bottom:14px"><strong>Veredicto del judge:</strong> ${escapeHtml(task.reason || '')}</div>
+
+        <h3>Screenshot final</h3>
+        <img src="/training/screenshot/${encodeURIComponent(runId)}/${encodeURIComponent(taskId)}"
+             onerror="this.style.display='none'" alt="screenshot" />
+
+        <h3>Eventos del agente</h3>
+        <pre>${escapeHtml(JSON.stringify(task.events || [], null, 2))}</pre>
+      `;
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modal').classList.add('show');
+    } catch (e) {
+      alert('error fetching detail: ' + e);
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+  }
+  document.getElementById('modal').addEventListener('click', e => {
+    if (e.target.id === 'modal') closeModal();
+  });
+
+  function escapeHtml(s) {
+    const div = document.createElement('div');
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  fetchRuns();
+  let refreshTimer = setInterval(() => {
+    if (document.getElementById('autoRefresh').checked) fetchRuns();
+  }, 5000);
+</script>
+</body>
+</html>

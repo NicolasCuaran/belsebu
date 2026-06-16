@@ -1,0 +1,36 @@
+# Belsebu — Python 3.12 deps for Windows native
+# Install: pip install -r requirements.txt
+
+# Coordinator
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+sse-starlette==2.1.3
+pydantic==2.9.2
+
+# Config
+pyyaml==6.0.2
+
+# STT — versiones compatibles con Python 3.13 (las pre-4.6 de ctranslate2 no tienen wheels 3.13)
+faster-whisper>=1.0.3,<2
+ctranslate2>=4.6,<5
+
+# TTS
+piper-tts>=1.2.0,<2
+# Piper transitively pulls onnxruntime<2 — do not pin onnxruntime here.
+edge-tts>=7.2,<8        # voces neuronales online de Microsoft (gratis)
+
+# Capture
+mss==9.0.2
+sounddevice>=0.5,<1     # PortAudio binding — graba con default device del sistema
+# ffmpeg is invoked as external binary (winget Gyan.FFmpeg), usado por edge TTS para mp3→wav.
+
+# OS control
+pyautogui==0.9.54
+pywin32==308
+psutil==6.1.0
+
+# HTTP client (for future SDK migration)
+httpx==0.27.2
+
+# Dev convenience
+python-dotenv==1.0.1

@@ -1,0 +1,110 @@
+# Belsebu — Atajos de automatización (bypass de Claude)
+#
+# Cada entry tiene:
+#   match:    lista de regex (case-insensitive) que disparan el shortcut
+#   speak:    texto que Belsebu habla por TTS al ejecutarlo (opcional)
+#   actions:  lista de acciones a ejecutar en orden
+#
+# Tipos de action soportados (ver belsebu/action_executor.py):
+#   - {type: shell,       command: "<powershell>",    timeout: 10}
+#   - {type: type_text,   text: "<texto>"}
+#   - {type: hotkey,      keys: ["ctrl", "shift", "esc"]}
+#   - {type: open_url,    url: "https://..."}
+#   - {type: focus_window,title_substring: "<substring>"}
+#   - {type: write_file,  path: "<path>", content: "<text>"}
+#   - {type: append_file, path: "<path>", content: "<text>"}
+#   - {type: claude_chat, prompt: "<extra context>"}    # delega a Claude con contexto extra
+#
+# Claude puede agregar/modificar shortcuts aquí vía la action `add_shortcut`.
+
+shortcuts:
+  # --- Apps comunes ---
+  - id: open-spotify
+    match:
+      - "^abr[ie]r? spotify"
+      - "^pon spotify"
+    speak: "Abriendo Spotify"
+    actions:
+      - {type: shell, command: "start spotify:"}
+
+  - id: open-discord
+    match:
+      - "^abr[ie]r? discord"
+    speak: "Abriendo Discord"
+    actions:
+      - {type: shell, command: "Start-Process discord:"}
+
+  - id: open-vscode
+    match:
+      - "^abr[ie]r? (vs ?code|c[oó]digo|el editor)"
+    speak: "Abriendo VS Code"
+    actions:
+      - {type: shell, command: "code"}
+
+  # --- Control de sistema ---
+  - id: volume-up
+    match:
+      - "(sub[ie]r|m[aá]s) volumen"
+    speak: "Subiendo volumen"
+    actions:
+      - {type: hotkey, keys: ["volumeup"]}
+      - {type: hotkey, keys: ["volumeup"]}
+      - {type: hotkey, keys: ["volumeup"]}
+
+  - id: volume-down
+    match:
+      - "(baj[ae]r|menos) volumen"
+    speak: "Bajando volumen"
+    actions:
+      - {type: hotkey, keys: ["volumedown"]}
+      - {type: hotkey, keys: ["volumedown"]}
+      - {type: hotkey, keys: ["volumedown"]}
+
+  - id: volume-mute
+    match:
+      - "(silenciar?|mut[ea]ar?|sin sonido)"
+    speak: "Silenciando"
+    actions:
+      - {type: hotkey, keys: ["volumemute"]}
+
+  # --- Multimedia ---
+  - id: media-play-pause
+    match:
+      - "(pausa|reanudar?|play|p[aá]usa)"
+    actions:
+      - {type: hotkey, keys: ["playpause"]}
+
+  - id: media-next
+    match:
+      - "(siguiente|pr[oó]xima) (canci[oó]n|tema|cancion)"
+    actions:
+      - {type: hotkey, keys: ["nexttrack"]}
+
+  # --- Productividad ---
+  - id: lock-screen
+    match:
+      - "bloque[ae]r? (la )?pantalla"
+    speak: "Bloqueando"
+    actions:
+      - {type: hotkey, keys: ["lwin", "l"]}
+
+  - id: screenshot-active
+    match:
+      - "captur[ae]r? (la )?pantalla"
+      - "screenshot"
+    speak: "Capturando"
+    actions:
+      - {type: hotkey, keys: ["lwin", "shift", "s"]}
+
+  # --- Búsqueda web ---
+  # DESHABILITADO: este shortcut secuestraba pedidos tipo "buscá las 3 primeras
+  # líneas del Quijote" y solo abría Google sin que Claude pudiera procesar el
+  # resultado. Ahora dejamos que Claude maneje las búsquedas con WebFetch /
+  # WebSearch internos para que pueda LEER el contenido y hacer cosas con él.
+  #
+  # Si querés un atajo manual a "abrí Google y mostrame", usá uno más específico:
+  # - id: open-google-search
+  #   match: ["^abr[ie]r? google y busc[ae] (.+)", "^en google busc[ae] (.+)"]
+  #   speak: "Abriendo Google"
+  #   actions:
+  #     - {type: open_url, url: "https://www.google.com/search?q={match_group_1}"}
